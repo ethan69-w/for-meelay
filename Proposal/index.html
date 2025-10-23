@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be Mine ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Zeyada&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap');
+
+body {
+  margin: 0;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: url("img/bg.png") center/cover no-repeat;
+}
+
+/* Main text */
+.loveTEXT {
+  font-family: 'Dancing Script', cursive;
+  color: #e91e63;
+  font-size: 34px;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+/* Buttons */
+.btn-group {
+  text-align: center;
+}
+.loverbtn {
+  font-size: 20px;
+  padding: 10px 25px;
+  margin: 10px;
+  border: none;
+  border-radius: 25px;
+  background-color: #ff4081;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.loverbtn:hover {
+  background-color: #f50057;
+  transform: scale(1.05);
+}
+
+/* Paper design */
+.paper {
+  background: url("img/paper.png") center/500px no-repeat;
+  background-size: cover;
+  padding: 20px;
+  transform: rotateZ(-4deg);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  position: absolute;
+  border-radius: 10px;
+  touch-action: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* image-type paper */
+.paper.image {
+  width: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.paper.image p {
+  font-size: 26px;
+  text-align: center;
+  margin: 5px 0;
+}
+
+.paper.image img {
+  width: 200px;
+  border-radius: 10px;
+  margin-top: 8px;
+}
+
+/* Heart paper */
+.paper.heart {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+}
+.paper.heart::after {
+  content: "";
+  background: url("img/heart.png") center/150px no-repeat;
+  position: absolute;
+  inset: 0;
+  opacity: 0.6;
+}
+
+p {
+  font-family: 'Zeyada';
+  font-size: 44px;
+  color: rgb(0, 0, 100);
+  opacity: 0.75;
+  margin: 8px 0;
+}
+
+/* Popup */
+#popup {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 90%;
+  max-width: 400px;
+  transform: translate(-50%, -50%);
+  background: white;
+  border-radius: 15px;
+  border: 2px solid #e91e63;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+  text-align: center;
+  padding: 20px;
+  font-family: 'Dancing Script', cursive;
+  font-size: 22px;
+  color: #e91e63;
+  animation: fadeIn 0.3s ease;
+  z-index: 1000;
+}
+#popup img {
+  width: 100%;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+@keyframes fadeIn {
+  from {opacity:0; transform:translate(-50%, -60%);}
+  to {opacity:1; transform:translate(-50%, -50%);}
+}
+</style>
+</head>
+
+<body>
+  <div id="popup">
+    Thank you for saying Yes! ❤️❤️❤️
+    <img src="https://e1.pxfuel.com/desktop-wallpaper/783/272/desktop-wallpaper-naruto-love-hinata-naruto-and-hinata-kiss.jpg">
+  </div>
+
+  <b class="loveTEXT">Will You Be Mine?</b>
+  <div class="btn-group">
+    <button id="yes-btn" class="loverbtn">Yes</button>
+    <button id="no-btn" class="loverbtn">No</button>
+  </div>
+
+  <div class="paper heart"></div>
+
+  <div class="paper image">
+    <p>I LOVE YOU 💖</p>
+    <img src="https://i.postimg.cc/D0fPGS3y/IMG-5767.png" />
+  </div>
+
+  <div class="paper image">
+    <p>and I fell in Love with You 😍</p>
+    <img src="https://i.postimg.cc/6QkvwypV/EOHZE0608.jpg" />
+  </div>
+
+  <div class="paper image">
+    <p>How can someone be so cute ❤️</p>
+    <img src="https://i.postimg.cc/RFWXp3bX/IMG-5777.png" />
+  </div>
+
+  <div class="paper">
+    <p>You're my favorite person 😍</p>
+  </div>
+
+  <div class="paper">
+    <p>You are Cute & Amazing ❤️</p>
+  </div>
+
+  <div class="paper">
+    <p>Drag the papers to move!</p>
+  </div>
+
+<script>
+let highestZ = 1;
+
+class Paper {
+  constructor() {
+    this.holding = false;
+    this.x = 0;
+    this.y = 0;
+    this.startX = 0;
+    this.startY = 0;
+    this.rotation = Math.random() * 30 - 15;
+  }
+
+  init(paper) {
+    const move = (x, y) => {
+      if (this.holding) {
+        this.x += x - this.startX;
+        this.y += y - this.startY;
+        this.startX = x;
+        this.startY = y;
+        paper.style.transform = `translate(${this.x}px, ${this.y}px) rotate(${this.rotation}deg)`;
+      }
+    };
+
+    const end = () => { this.holding = false; };
+
+    paper.addEventListener("mousedown", e => {
+      this.holding = true;
+      this.startX = e.clientX;
+      this.startY = e.clientY;
+      paper.style.zIndex = highestZ++;
+    });
+    window.addEventListener("mousemove", e => move(e.clientX, e.clientY));
+    window.addEventListener("mouseup", end);
+
+    // Touch for mobile
+    paper.addEventListener("touchstart", e => {
+      this.holding = true;
+      const t = e.touches[0];
+      this.startX = t.clientX;
+      this.startY = t.clientY;
+      paper.style.zIndex = highestZ++;
+    });
+    window.addEventListener("touchmove", e => {
+      if (!this.holding) return;
+      const t = e.touches[0];
+      move(t.clientX, t.clientY);
+    });
+    window.addEventListener("touchend", end);
+  }
+}
+
+document.querySelectorAll('.paper').forEach(paper => {
+  new Paper().init(paper);
+});
+
+const noBtn = document.getElementById("no-btn");
+const yesBtn = document.getElementById("yes-btn");
+const popup = document.getElementById("popup");
+
+popup.style.display = "none";
+
+noBtn.addEventListener("mouseover", () => {
+  noBtn.style.transition = "all 0.3s ease";
+  noBtn.style.position = "absolute";
+  noBtn.style.left = Math.random() * 70 + "vw";
+  noBtn.style.top = Math.random() * 70 + "vh";
+});
+
+yesBtn.addEventListener("click", () => {
+  popup.style.display = "block";
+});
+</script>
+</body>
+</html>
